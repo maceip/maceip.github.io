@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Should a text editor wait for 64 edits? · Tinfoil Research</title>
+<meta name="description" content="Grouping 64 edits at a time saved about two thirds of the bytes in three recorded sessions. Then we changed the comparison. In one session the editor’s own grouping was already smaller.">
+<link rel="canonical" href="https://maceip.github.io/tinfoil-research/">
+<link rel="alternate" type="application/atom+xml" href="./feed.xml" title="Tinfoil Research">
+<link rel="icon" href="./mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./press.css">
+<meta property="og:title" content="Should a text editor wait for 64 edits?">
+<meta property="og:description" content="Grouping 64 edits at a time saved about two thirds of the bytes in three recorded sessions. Then we changed the comparison. In one session the editor’s own grouping was already smaller.">
+<meta property="og:image" content="https://maceip.github.io/tinfoil-research/batching/cover.png">
+</head>
+<body>
+<header><a class="brand" href="./"><img width="30" height="32" src="./mark.svg" alt="">Tinfoil <em>Research</em></a>
+<nav><a href="./batching/">Study 01</a><a href="./#standards">Methods</a><a href="./feed.xml">Feed ↗</a></nav></header>
+<main>
+<section class="hero">
+<div><div class="label"><b>№ 01</b> &nbsp; / &nbsp; Collaborative editing</div>
+<h1>Should a text editor wait for 64 edits?</h1><p class="deck">Grouping 64 edits at a time saved about two thirds of the bytes in three recorded sessions. Then we changed the comparison. In one session the editor’s own grouping was already smaller.</p>
+<div class="actions">
+<a class="button" href="batching/">Read the study →</a>
+<a class="download" href="./batching/esbt.pdf">PDF ↗</a>
+</div></div>
+
+<figure class="story">
+<div class="label">Svelte component &nbsp; / &nbsp; 4,096 edits</div>
+
+<div class="group">
+<div class="row"><strong>As recorded</strong><small>60,089 bytes</small></div>
+<div class="marks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="label">15 messages</div>
+</div>
+
+<div class="group">
+<div class="row"><strong>Regrouped by 64</strong><small>61,480 bytes</small></div>
+<div class="marks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="label">64 messages</div>
+</div>
+
+<figcaption>Each bar represents a message. Splitting the original transactions into groups of 64 increased the payload by 2.3%.</figcaption>
+</figure>
+
+</section>
+<div class="strip label"><span>26 Dec 2026 &nbsp; / &nbsp; Edition 1.0</span><span>Engineering note &nbsp; · &nbsp; 150 replays</span></div>
+
+<section id="standards" class="reading">
+<div><div class="label">Our methods</div><h2>Engineering studies you can rerun.</h2></div>
+<div class="prose"><p>Tinfoil Research examines decisions engineers make when building software. Each note starts with a question and ends with the data, code and limits of the answer.</p>
+<h3>Compare against what people already do</h3><p>We test a plausible alternative and report the cases that change our recommendation. Failed runs stay in the data. A second run on the same machine counts as a repeat. Independent replication needs a different investigator.</p>
+<h3>Separate observation from interpretation</h3><p>We label engineering notes, disclose AI assistance and identify our connection to the software under test. Academic manuscripts undergo a separate review for prior work, methods and scope.</p>
+<h3>Corrections and replications</h3><p>To report a discrepancy, <a href="https://github.com/maceip/tinfoil-orchestra/issues">open an issue</a> with the note number, edition, tool versions and the first differing row. Omit private logs. We record substantive corrections with a new edition number and a description of the change.</p></div>
+</section>
+
+</main>
+<footer><span>Tinfoil Research</span><a href="./feed.xml">Follow via Atom ↗</a><a href="#">Back to top ↑</a></footer>
+</body></html>

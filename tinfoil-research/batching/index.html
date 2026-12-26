@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Should a text editor wait for 64 edits? · Tinfoil Research</title>
+<meta name="description" content="Grouping 64 edits at a time saved about two thirds of the bytes in three recorded sessions. Then we changed the comparison. In one session the editor’s own grouping was already smaller.">
+<link rel="canonical" href="https://maceip.github.io/tinfoil-research/batching/">
+<link rel="alternate" type="application/atom+xml" href="../feed.xml" title="Tinfoil Research">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../press.css">
+<meta property="og:title" content="Should a text editor wait for 64 edits?">
+<meta property="og:description" content="Grouping 64 edits at a time saved about two thirds of the bytes in three recorded sessions. Then we changed the comparison. In one session the editor’s own grouping was already smaller.">
+<meta property="og:image" content="https://maceip.github.io/tinfoil-research/batching/cover.png">
+</head>
+<body>
+<header><a class="brand" href="../"><img width="30" height="32" src="../mark.svg" alt="">Tinfoil <em>Research</em></a>
+<nav><a href="../batching/">Study 01</a><a href="../#standards">Methods</a><a href="../feed.xml">Feed ↗</a></nav></header>
+<main>
+<section class="hero">
+<div><div class="label"><b>№ 01</b> &nbsp; / &nbsp; Collaborative editing</div>
+<h1>Should a text editor wait for 64 edits?</h1><p class="deck">Grouping 64 edits at a time saved about two thirds of the bytes in three recorded sessions. Then we changed the comparison. In one session the editor’s own grouping was already smaller.</p>
+<div class="actions">
+<a class="button" href="#reproduce">Reproduce the study ↓</a>
+<a class="download" href="../batching/esbt.pdf">PDF ↗</a>
+</div></div>
+
+<figure>
+<div class="label">Compare encoded bytes</div>
+<p class="hint">Edits per message</p>
+<div class="sizes" role="group" aria-label="Edits per message">
+<button type="button" data-size="1" aria-pressed="false">1</button><button type="button" data-size="4" aria-pressed="false">4</button><button type="button" data-size="16" aria-pressed="false">16</button><button type="button" data-size="64" aria-pressed="true">64</button><button type="button" data-size="256" aria-pressed="false">256</button><button type="button" data-size="1024" aria-pressed="false">1024</button><button type="button" data-size="4096" aria-pressed="false">4096</button>
+</div>
+<div aria-live="polite">
+
+
+<div class="series" data-tx="101268" data-values='{"1": 217497, "4": 105474, "16": 77460, "64": 70463, "256": 68726, "1024": 68248, "4096": 68140}'>
+<div class="row"><strong>Rust source</strong><span class="change ">30.4% less</span></div>
+<div class="row"><i style="width:46.03090909090909%"></i><small>101,268</small></div>
+<div class="row"><i class="selected " style="width:32.028636363636366%"></i><small>70,463</small></div>
+</div>
+
+
+<div class="series" data-tx="60089" data-values='{"1": 182708, "4": 90343, "16": 67254, "64": 61480, "256": 60056, "1024": 59684, "4096": 59591}'>
+<div class="row"><strong>Svelte component</strong><span class="change more">2.3% more</span></div>
+<div class="row"><i style="width:27.313181818181818%"></i><small>60,089</small></div>
+<div class="row"><i class="selected more" style="width:27.945454545454545%"></i><small>61,480</small></div>
+</div>
+
+
+<div class="series" data-tx="156769" data-values='{"1": 191777, "4": 97102, "16": 73419, "64": 67507, "256": 66054, "1024": 65680, "4096": 65580}'>
+<div class="row"><strong>Blog post</strong><span class="change ">56.9% less</span></div>
+<div class="row"><i style="width:71.25863636363637%"></i><small>156,769</small></div>
+<div class="row"><i class="selected " style="width:30.685%"></i><small>67,507</small></div>
+</div>
+
+</div>
+<figcaption>Upper bars show one message per recorded transaction. Lower bars show your selected group size. Each window contains 4,096 edits.</figcaption>
+</figure>
+
+</section>
+<div class="strip label"><span>26 Dec 2026 &nbsp; / &nbsp; Edition 1.0</span><span>Engineering note &nbsp; · &nbsp; 150 replays</span></div>
+
+<div class="reading">
+<aside><div class="label">Study files</div>
+<a href="esbt.pdf">Illustrated PDF ↗</a>
+<a href="esbt-article.zip">Replication kit ↓</a>
+<a href="observations.csv">Fixed sizes · CSV</a>
+<a href="transactions.csv">Transactions · CSV</a>
+<a href="#reproduce">Run instructions ↓</a>
+</aside>
+<article><h2>One paste can be thousands of edits</h2>
+<p>Imagine pasting a block of code. You made one change. A collaborative editor might represent it as thousands of character insertions. If each character travels separately, every one has to carry information about its sender.</p>
+<p>We measured the cost in <a href="https://github.com/maceip/ESBT-web/tree/6fb2c52770b81a95e4b498a20f833fd830f0868b">ESBT-web</a>, a Rust engine for collaborative editing. We started with 4,096 insertions at randomly chosen positions, repeated with 16 seeds. Sending every character on its own took a median of 195.9 kB. Grouping 16 at a time brought that down to 80.0 kB. At 64 it was 74.2 kB. A single message for the entire sequence took 72.3 kB.</p>
+<p>Real editing includes deletions, replacements and big pastes. We took three of <a href="https://github.com/josephg/editing-traces/tree/762fa6c51605c88a05ebe5c4b9d4540caca30b97/sequential_traces">Joseph Gentle’s recorded editing histories</a> and ran the same comparison. The first transaction in the Rust recording loads 42,493 characters. Counting from the beginning would have spent the entire experiment loading a file.</p>
+<p>We loaded the first transaction into both replicas, then measured the next 4,096 character operations in each history. Each deleted or inserted character counted once, even inside a paste.</p>
+<table>
+<thead>
+<tr>
+<th>Recorded window</th>
+<th style="text-align:right">Per character</th>
+<th style="text-align:right">Per transaction</th>
+<th style="text-align:right">Groups of 64</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rust source</td>
+<td style="text-align:right">217,497 B</td>
+<td style="text-align:right">101,268 B</td>
+<td style="text-align:right">70,463 B</td>
+</tr>
+<tr>
+<td>Svelte component</td>
+<td style="text-align:right">182,708 B</td>
+<td style="text-align:right">60,089 B</td>
+<td style="text-align:right">61,480 B</td>
+</tr>
+<tr>
+<td>Blog post</td>
+<td style="text-align:right">191,777 B</td>
+<td style="text-align:right">156,769 B</td>
+<td style="text-align:right">67,507 B</td>
+</tr>
+</tbody>
+</table>
+<p>Every recorded window replayed correctly at all seven fixed sizes. The three windows came from one author. A team editing concurrently could produce quite different results.</p>
+<h2>The baseline changes the answer</h2>
+<p>An editor can send each recorded transaction as soon as it finishes. That gives it a natural way to group characters without waiting for another keystroke. We kept each transaction together within the same 4,096-operation window, clipping the last one at the boundary when necessary. All three replays succeeded.</p>
+<p>The Svelte window contained just <strong>15 transactions</strong>. The largest accounted for 2,770 operations. Regrouping the window into 64 messages of 64 edits each increased encoded size by <strong>2.3%</strong> over sending each transaction individually.</p>
+<p>The blog post had <strong>2,956 transactions</strong>, including 2,893 with just one operation. There, grouping by 64 cut encoded size by <strong>56.9%</strong> compared with sending each transaction. The Rust sample fell between them, saving <strong>30.4%</strong>.</p>
+<p>This comparison changes transaction boundaries. An editor that must preserve a paste or an undo as a single action would need a policy that keeps those actions intact.</p>
+<h2>The cost of saying who sent the message</h2>
+<p>For a simpler case, we appended 4,096 characters in order. At 64 edits per message, 4,032 messages disappeared. Each carried an 11-byte envelope and a 16-byte site identifier. Multiplying 4,032 by 27 accounts for 108,864 of the 120,960 bytes saved. That’s 90% of the difference on this particular trace.</p>
+<h2>A small message can still fail</h2>
+<p>For each run, we checked whether the reader could decode every message, recover the original operations and reproduce the writer’s text. Repeatedly inserting at the document midpoint failed that check at every batch size. The default decoder returned <code>IdentifierTooDeep</code>. These are seven ways of grouping one constructed sequence. They tell us how to reproduce the failure and say nothing about how often it happens in practice.</p>
+<h2>Start with the transaction</h2>
+<p>Measure how large your editor’s transactions actually are. Send each one immediately as a baseline. If many contain just one character, test combining complete transactions with a short timer. Without a timer, the last character of a sentence can sit in a half-full batch indefinitely.</p>
+<p>Our measurements cover encoded updates before network framing or transport compression. They can narrow the choices for an interactive test. They can’t tell you how long another person waited to see a change.</p>
+<p><em>Methods and sources.</em> ESBT-web revision <code>6fb2c527</code>, optimized Rust build, one writer and one ordered reader. <a href="observations.csv">147 fixed-size trials</a> · <a href="transactions.csv">Three transaction replays</a> · <a href="esbt-article.zip">Code and recordings</a> · <a href="#reproduce">Reproduction guide</a>. Joseph Gentle’s rustcode, sveltecomponent and seph-blog1 recordings are used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The windows and measurements are derived from those recordings. For context on measurements of edit traffic and document size, see <a href="https://github.com/dmonad/crdt-benchmarks">CRDT benchmarks</a>. No cross-engine ranking was attempted.</p>
+<p><em>Disclosure.</em> Tinfoil Research and the tested implementation share a GitHub publisher. AI assisted with the experiment code, analysis and writing. The measurements come from local runs. This engineering note has not been independently replicated or peer reviewed.</p>
+
+<section id="reproduce"><h2>Reproduce the study</h2>
+<p>Download the <a href="esbt-article.zip">replication kit</a> and unpack it. Read README.md and run the enclosed commands with Git, Python 3 and Rust. The script fetches the public engine source and compiles the benchmark locally. All three recordings are included.</p>
+<p>Both CSV comparisons should produce an empty diff. Expect 143 successful replays and seven rejected midpoint cases. The CSV files count each grouping once. They do not represent 150 independent editing sessions.</p>
+<p class="label">Check the package · SHA-256</p><code class="digest">c8815a5153c4c6ed744df70b61bab34a2a0fe4e8a5ec16abd56484ba36fb2dfb</code>
+<p class="note">Edition 1.0 · 26 December 2026. First publication. <a href="../#standards">Corrections and editorial policy</a></p></section>
+</article></div>
+<script src="../chart.js"></script>
+
+</main>
+<footer><span>Tinfoil Research</span><a href="../feed.xml">Follow via Atom ↗</a><a href="#">Back to top ↑</a></footer>
+</body></html>
