@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom"><title>Tinfoil Research</title>
 <link href="https://maceip.github.io/tinfoil-research/feed.xml" rel="self"/><link href="https://maceip.github.io/tinfoil-research/"/><id>https://maceip.github.io/tinfoil-research/</id>
-<author><name>Tinfoil Research</name></author><updated>2026-12-26T11:50:00Z</updated>
-<entry><title>Should a text editor wait for 64 edits?</title><link href="https://maceip.github.io/tinfoil-research/batching/"/><id>https://maceip.github.io/tinfoil-research/batching/</id>
-<updated>2026-12-26T11:50:00Z</updated><summary>Grouping 64 edits at a time saved about two thirds of the bytes in three recorded sessions. Then we changed the comparison. In one session the editor’s own grouping was already smaller.</summary></entry></feed>
+<author><name>Tinfoil Research</name></author><updated>2026-12-26T12:50:00Z</updated>
+<entry><title>When should an editor skip the timer?</title><link href="https://maceip.github.io/tinfoil-research/timers/"/><id>https://maceip.github.io/tinfoil-research/timers/</id><updated>2026-12-26T12:50:00Z</updated><summary>A comparison of ESBT-web and Yjs shows where batching saves bytes and where it only adds a wait.</summary></entry><entry><title>Should a text editor wait for 64 edits?</title><link href="https://maceip.github.io/tinfoil-research/batching/"/><id>https://maceip.github.io/tinfoil-research/batching/</id><updated>2026-12-26T11:50:00Z</updated><summary>One paste can contain thousands of character operations. Comparing against the editor’s own transactions changes the result.</summary></entry></feed>

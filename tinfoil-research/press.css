@@ -81,3 +81,15 @@ h1{text-wrap:balance;letter-spacing:-.042em}
 .marks{margin:12px 0;display:grid;grid-template-columns:repeat(64,1fr);height:52px;gap:clamp(1px,.21vw,4px)}
 .marks i{background:var(--mint)}
 @media(max-width:540px){.story .row{font-size:14px}.story small{font-size:11px}}
+.local .series small{position:static;font-size:13px}
+.local .scale{margin-top:5px;background:#1f3b50}
+.scale i{display:block;height:10px;background:#95afc4}
+.scale i.green{background:var(--mint)}
+.scale i.orange{background:var(--orange)}
+.local button{font-size:13px;padding-block:12px}
+#studies{margin-top:50px}
+.entry{display:grid;grid-template-columns:12% 1fr 30px;padding:26px 0;gap:12px;border-bottom:1px solid var(--rule);text-decoration:none;font-size:22px}
+.entry h2{margin:0 0 12px;font-size:clamp(28px,2.4vw,36px);line-height:1.13}
+.entry p{font-size:16px;max-width:64ch;margin:0;color:#405766}
+.entry .label{margin-top:6px}
+@media(max-width:540px){.entry{grid-template-columns:1fr 20px}.entry .label{grid-column:span 2}.local .row{font-size:13px}}

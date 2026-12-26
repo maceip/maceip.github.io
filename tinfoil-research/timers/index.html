@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When should an editor skip the timer? · Tinfoil Research</title>
+<meta name="description" content="A timer can cut traffic during a burst of edits. When someone pauses between keystrokes, the same timer can delay every update without saving a byte.">
+<link rel="canonical" href="https://maceip.github.io/tinfoil-research/timers/">
+<link rel="alternate" type="application/atom+xml" href="../feed.xml" title="Tinfoil Research">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../press.css">
+<meta property="og:title" content="When should an editor skip the timer?">
+<meta property="og:description" content="A timer can cut traffic during a burst of edits. When someone pauses between keystrokes, the same timer can delay every update without saving a byte.">
+<meta property="og:image" content="https://maceip.github.io/tinfoil-research/timers/cover.png">
+</head>
+<body>
+<header><a class="brand" href="../"><img width="30" height="32" src="../mark.svg" alt="">Tinfoil <em>Research</em></a>
+<nav><a href="../#studies">Studies</a><a href="../#standards">Methods</a><a href="../feed.xml">Feed ↗</a></nav></header>
+<main>
+<section class="hero">
+<div><div class="label"><b>№ 02</b> &nbsp; / &nbsp; Collaborative editing</div>
+<h1>When should an editor skip the timer?</h1><p class="deck">A timer can cut traffic during a burst of edits. When someone pauses between keystrokes, the same timer can delay every update without saving a byte.</p>
+<div class="actions">
+<a class="button" href="#findings">Read the findings ↓</a>
+<a class="download" href="../timers/timers.pdf">PDF ↗</a>
+</div></div>
+<figure class="local">
+<div class="label">Local browser experiment / Yjs</div>
+<p class="hint">Target interval between edits</p>
+<div class="sizes" role="group" aria-label="Target interval">
+<button type="button" data-gap="5" aria-pressed="false">5 ms · Fast</button>
+<button type="button" data-gap="120" aria-pressed="true">120 ms · Slow</button>
+</div>
+<div aria-live="polite">
+
+
+<div class="series" data-slow="0.4" data-fast="0.2">
+<div class="row"><strong>Immediate</strong><small>0.4 ms</small></div>
+<div class="scale"><i class="" style="width:1.25%"></i></div>
+</div>
+
+
+<div class="series" data-slow="30.4" data-fast="26.3">
+<div class="row"><strong>25 ms timer</strong><small>30.4 ms</small></div>
+<div class="scale"><i class="orange" style="width:95.0%"></i></div>
+</div>
+
+
+<div class="series" data-slow="30.3" data-fast="26.3">
+<div class="row"><strong>Timer + cap</strong><small>30.3 ms</small></div>
+<div class="scale"><i class="" style="width:94.6875%"></i></div>
+</div>
+
+
+<div class="series" data-slow="19.2" data-fast="16.9">
+<div class="row"><strong>15 ms + cap</strong><small>19.2 ms</small></div>
+<div class="scale"><i class="" style="width:60.0%"></i></div>
+</div>
+
+
+<div class="series" data-slow="0.4" data-fast="16.7">
+<div class="row"><strong>Burst policy</strong><small>0.4 ms</small></div>
+<div class="scale"><i class="green" style="width:1.25%"></i></div>
+</div>
+
+</div>
+<figcaption>Time to update the receiving page’s text. Median of three runs’ 95th percentiles. Local channel, no network delay. Scale from 0 to 32 ms.</figcaption>
+</figure>
+</section>
+<div class="strip label"><span>26 Dec 2026 &nbsp; / &nbsp; Edition 1.0</span><span>90 replays &nbsp; · &nbsp; 30 browser runs</span></div>
+
+<div class="reading" id="findings">
+<aside><div class="label">Study files</div>
+<a href="timers.pdf">Illustrated PDF ↗</a>
+<a href="replication.zip">Replication kit ↓</a>
+<a href="results.csv">Replay results · CSV</a>
+<a href="browser.csv">Browser timings · CSV</a>
+<a href="browser-summary.csv">Browser summary · CSV</a>
+<a href="#reproduce">Run instructions ↓</a>
+</aside>
+<article><h2>The first edit after a pause</h2>
+<p>Imagine sending a single correction to a shared document. The editor waits 25 milliseconds for more changes. Nothing else arrives. Your collaborator receives exactly the same message, just a little later.</p>
+<p>We tried a simple rule. Send the first edit immediately. If another arrives less than 20 ms after the previous one, start collecting edits. Send the group within 15 ms of the first queued edit or when it reaches 64 character operations. Keep each recorded transaction together, even if it exceeds 64. After another pause, go back to sending immediately.</p>
+<p>We call this the <strong>burst policy</strong>. We designed it after seeing the fixed timer waste time in the first experiment. The comparison below uses the same recordings, so it’s an exploratory result.</p>
+<h2>What changes in a browser?</h2>
+<p>We ran two Yjs documents on a single page in headless Chromium. One sent a character at a time through a local message channel. The other updated the text on the page. We timed each edit from the start of the transaction until that text update finished.</p>
+<table>
+<thead>
+<tr>
+<th>Sending rule</th>
+<th style="text-align:right">5 ms target</th>
+<th style="text-align:right">120 ms target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Immediate</td>
+<td style="text-align:right">0.2 ms</td>
+<td style="text-align:right">0.4 ms</td>
+</tr>
+<tr>
+<td>25 ms timer</td>
+<td style="text-align:right">26.3 ms</td>
+<td style="text-align:right">30.4 ms</td>
+</tr>
+<tr>
+<td>Timer + 64 cap</td>
+<td style="text-align:right">26.3 ms</td>
+<td style="text-align:right">30.3 ms</td>
+</tr>
+<tr>
+<td>15 ms + 64 cap</td>
+<td style="text-align:right">16.9 ms</td>
+<td style="text-align:right">19.2 ms</td>
+</tr>
+<tr>
+<td>Burst policy</td>
+<td style="text-align:right">16.7 ms</td>
+<td style="text-align:right">0.4 ms</td>
+</tr>
+</tbody>
+</table>
+<p>Each cell is the median of three runs’ 95th percentiles. Actual median spacing ranged from 6.0 to 6.3 ms for the fast target and roughly 124 to 125 ms for the slow one. Browser scheduling can stretch a nominal 25 ms timer beyond 30 ms.</p>
+<p>The burst policy removed the waiting penalty for isolated edits in this test. During a stream of edits it still waited. We saw a second cost when we measured time to the next animation frame callback. At the fast target, the burst policy took 24.4 ms at the same summary statistic, compared with 17.6 ms for the short capped timer. Those three-run ranges overlap. The callback runs before paint, and this test never crossed a network.</p>
+<h2>How many bytes did we save?</h2>
+<p>The browser check used synthetic typing. For payload sizes, we replayed complete histories in two engines, <a href="https://github.com/maceip/ESBT-web/tree/6fb2c52770b81a95e4b498a20f833fd830f0868b">ESBT-web</a> and <a href="https://github.com/yjs/yjs">Yjs</a>. We preserved which edits each writer had seen. We replaced the timestamps with controlled schedules because the recordings lack reliable millisecond timing.</p>
+<p>At a nominal 5 ms interval, the burst policy produced the following reductions against sending each recorded event immediately.</p>
+<table>
+<thead>
+<tr>
+<th>History</th>
+<th style="text-align:right">ESBT-web</th>
+<th style="text-align:right">Yjs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Friends Forever</td>
+<td style="text-align:right">44.5%</td>
+<td style="text-align:right">26.5%</td>
+</tr>
+<tr>
+<td>Clown School</td>
+<td style="text-align:right">39.8%</td>
+<td style="text-align:right">23.8%</td>
+</tr>
+<tr>
+<td>JSON CRDT Patch</td>
+<td style="text-align:right">20.2%</td>
+<td style="text-align:right">21.1%</td>
+</tr>
+</tbody>
+</table>
+<p>The first two histories contain concurrent editing. The last is a single-writer comparison. The encodings, starting sizes and ways of representing a paste differ. Compare each engine with its own immediate-send baseline. A larger percentage reduction can still leave more bytes to transmit.</p>
+<p>The clearest cost of the burst rule appeared in Clown School. With 5 ms spacing, the 15 ms capped timer saved 43.4% in ESBT-web. Sending the first edit immediately lowered that to 39.8%. In exchange, the editor could deliver isolated edits without waiting. At 120 ms spacing, every policy produced exactly the same byte count within each engine and history.</p>
+<h2>A size limit that isn’t a size limit</h2>
+<p>On the specification-writing history, the largest ESBT-web message under the burst rule was <strong>98,225 bytes</strong> at 5 ms spacing. A single recorded transaction can exceed the 64-operation target. If your transport sets a maximum message size, check the encoded length separately.</p>
+<h2>What to try in your editor</h2>
+<p>Start with immediate delivery as a reference. Measure the gaps between edits and the size of the transactions your editor already emits. If there are long pauses mixed with bursts, compare a short timer with the same timer plus immediate delivery after a pause. Report bytes, large messages and the time until a remote participant actually sees the edit.</p>
+<p>All 90 replay conditions reconstructed the expected final text. They reuse three histories. The local browser test adds 30 runs on one machine. Neither establishes a universal delay budget or an optimal threshold.</p>
+<p><em>Sources.</em> The <a href="https://github.com/josephg/editing-traces/tree/762fa6c51605c88a05ebe5c4b9d4540caca30b97/concurrent_traces">concurrent histories</a> come from Joseph Gentle’s editing-traces project. The <a href="https://github.com/josephg/editing-traces/tree/762fa6c51605c88a05ebe5c4b9d4540caca30b97/sequential_traces">JSON CRDT Patch history</a> was collected by Vadim Dalecky at JSON Joy. Recordings are provided under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The kit includes the original files, our timing model and the derived results.</p>
+<p><em>Disclosure.</em> ESBT-web and Tinfoil Research share a GitHub publisher. AI assisted with the experiment code, analysis and writing. These are local results awaiting independent replication and peer review.</p>
+
+<section id="reproduce"><h2>Reproduce the study</h2>
+<p>Unpack the <a href="replication.zip">replication kit</a> and read README.md. The deterministic comparison needs Git, Rust, Node.js, npm and Python 3.10 or later. The optional local check uses Chromium. The exact commands, source revisions, recorded inputs and design changes are included.</p>
+<p>The 90 replay rows should match results.csv exactly. Browser timing will vary. To compare machines, report your actual edit intervals, browser version and the median of each condition’s three p95 measurements.</p>
+<p class="label">Replication kit · SHA-256</p><code class="digest">b0947303189e9816e1eec2ec44a4a4d61243b510a9ec96454d1a36e827fb9986</code>
+<p><a href="https://github.com/maceip/tinfoil-orchestra/issues/new?title=Replication%20report%20%E2%80%94%20study%2002">Report a replication or discrepancy ↗</a></p>
+<p class="note">Edition 1.0 · 26 December 2026 · <a href="../#standards">Editorial policy</a> · <a href="../batching/">Read study 01</a></p>
+</section>
+</article></div>
+
+</main>
+<footer><span>Tinfoil Research</span><a href="../feed.xml">Follow via Atom ↗</a><a href="#">Back to top ↑</a></footer>
+<script src="../timers/interval.js"></script>
+</body></html>

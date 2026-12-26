@@ -3,49 +3,80 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Should a text editor wait for 64 edits? · Tinfoil Research</title>
-<meta name="description" content="Grouping 64 edits at a time saved about two thirds of the bytes in three recorded sessions. Then we changed the comparison. In one session the editor’s own grouping was already smaller.">
+<title>Tinfoil Research · Reproducible engineering studies</title>
+<meta name="description" content="A timer can cut traffic during a burst of edits. When someone pauses between keystrokes, the same timer can delay every update without saving a byte.">
 <link rel="canonical" href="https://maceip.github.io/tinfoil-research/">
 <link rel="alternate" type="application/atom+xml" href="./feed.xml" title="Tinfoil Research">
 <link rel="icon" href="./mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./press.css">
-<meta property="og:title" content="Should a text editor wait for 64 edits?">
-<meta property="og:description" content="Grouping 64 edits at a time saved about two thirds of the bytes in three recorded sessions. Then we changed the comparison. In one session the editor’s own grouping was already smaller.">
-<meta property="og:image" content="https://maceip.github.io/tinfoil-research/batching/cover.png">
+<meta property="og:title" content="When should an editor skip the timer?">
+<meta property="og:description" content="A timer can cut traffic during a burst of edits. When someone pauses between keystrokes, the same timer can delay every update without saving a byte.">
+<meta property="og:image" content="https://maceip.github.io/tinfoil-research/timers/cover.png">
 </head>
 <body>
 <header><a class="brand" href="./"><img width="30" height="32" src="./mark.svg" alt="">Tinfoil <em>Research</em></a>
-<nav><a href="./batching/">Study 01</a><a href="./#standards">Methods</a><a href="./feed.xml">Feed ↗</a></nav></header>
+<nav><a href="./#studies">Studies</a><a href="./#standards">Methods</a><a href="./feed.xml">Feed ↗</a></nav></header>
 <main>
 <section class="hero">
-<div><div class="label"><b>№ 01</b> &nbsp; / &nbsp; Collaborative editing</div>
-<h1>Should a text editor wait for 64 edits?</h1><p class="deck">Grouping 64 edits at a time saved about two thirds of the bytes in three recorded sessions. Then we changed the comparison. In one session the editor’s own grouping was already smaller.</p>
+<div><div class="label"><b>№ 02</b> &nbsp; / &nbsp; Collaborative editing</div>
+<h1>When should an editor skip the timer?</h1><p class="deck">A timer can cut traffic during a burst of edits. When someone pauses between keystrokes, the same timer can delay every update without saving a byte.</p>
 <div class="actions">
-<a class="button" href="batching/">Read the study →</a>
-<a class="download" href="./batching/esbt.pdf">PDF ↗</a>
+<a class="button" href="timers/">Read the study →</a>
+<a class="download" href="./timers/timers.pdf">PDF ↗</a>
 </div></div>
+<figure class="local">
+<div class="label">Local browser experiment / Yjs</div>
+<p class="hint">Target interval between edits</p>
+<div class="sizes" role="group" aria-label="Target interval">
+<button type="button" data-gap="5" aria-pressed="false">5 ms · Fast</button>
+<button type="button" data-gap="120" aria-pressed="true">120 ms · Slow</button>
+</div>
+<div aria-live="polite">
 
-<figure class="story">
-<div class="label">Svelte component &nbsp; / &nbsp; 4,096 edits</div>
 
-<div class="group">
-<div class="row"><strong>As recorded</strong><small>60,089 bytes</small></div>
-<div class="marks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="label">15 messages</div>
+<div class="series" data-slow="0.4" data-fast="0.2">
+<div class="row"><strong>Immediate</strong><small>0.4 ms</small></div>
+<div class="scale"><i class="" style="width:1.25%"></i></div>
 </div>
 
-<div class="group">
-<div class="row"><strong>Regrouped by 64</strong><small>61,480 bytes</small></div>
-<div class="marks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="label">64 messages</div>
+
+<div class="series" data-slow="30.4" data-fast="26.3">
+<div class="row"><strong>25 ms timer</strong><small>30.4 ms</small></div>
+<div class="scale"><i class="orange" style="width:95.0%"></i></div>
 </div>
 
-<figcaption>Each bar represents a message. Splitting the original transactions into groups of 64 increased the payload by 2.3%.</figcaption>
+
+<div class="series" data-slow="30.3" data-fast="26.3">
+<div class="row"><strong>Timer + cap</strong><small>30.3 ms</small></div>
+<div class="scale"><i class="" style="width:94.6875%"></i></div>
+</div>
+
+
+<div class="series" data-slow="19.2" data-fast="16.9">
+<div class="row"><strong>15 ms + cap</strong><small>19.2 ms</small></div>
+<div class="scale"><i class="" style="width:60.0%"></i></div>
+</div>
+
+
+<div class="series" data-slow="0.4" data-fast="16.7">
+<div class="row"><strong>Burst policy</strong><small>0.4 ms</small></div>
+<div class="scale"><i class="green" style="width:1.25%"></i></div>
+</div>
+
+</div>
+<figcaption>Time to update the receiving page’s text. Median of three runs’ 95th percentiles. Local channel, no network delay. Scale from 0 to 32 ms.</figcaption>
 </figure>
+</section>
+<div class="strip label"><span>26 Dec 2026 &nbsp; / &nbsp; Edition 1.0</span><span>90 replays &nbsp; · &nbsp; 30 browser runs</span></div>
+
+<section id="studies">
+<p class="label">The collection</p>
+
+<a class="entry" href="timers/"><span class="label">№ 02</span><div><h2>When should an editor skip the timer?</h2><p>A comparison of ESBT-web and Yjs shows where batching saves bytes and where it only adds a wait.</p></div><span aria-hidden="true">↗</span></a>
+
+<a class="entry" href="batching/"><span class="label">№ 01</span><div><h2>Should a text editor wait for 64 edits?</h2><p>One paste can contain thousands of character operations. Comparing against the editor’s own transactions changes the result.</p></div><span aria-hidden="true">↗</span></a>
 
 </section>
-<div class="strip label"><span>26 Dec 2026 &nbsp; / &nbsp; Edition 1.0</span><span>Engineering note &nbsp; · &nbsp; 150 replays</span></div>
-
 <section id="standards" class="reading">
 <div><div class="label">Our methods</div><h2>Engineering studies you can rerun.</h2></div>
 <div class="prose"><p>Tinfoil Research examines decisions engineers make when building software. Each note starts with a question and ends with the data, code and limits of the answer.</p>
@@ -56,4 +87,5 @@
 
 </main>
 <footer><span>Tinfoil Research</span><a href="./feed.xml">Follow via Atom ↗</a><a href="#">Back to top ↑</a></footer>
+<script src="./timers/interval.js"></script>
 </body></html>
